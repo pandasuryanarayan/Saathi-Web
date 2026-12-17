@@ -1338,11 +1338,6 @@
     s5.appendChild(ta);
     wrap.appendChild(s5);
 
-    var note = mk('div', 'made');
-    note.appendChild(document.createTextNode(t('about.madeByPrefix') + ' '));
-    note.appendChild(mk('b', null, 'Suryanarayan Panda'));
-    wrap.appendChild(note);
-
     page.appendChild(wrap);
     return page;
   }
