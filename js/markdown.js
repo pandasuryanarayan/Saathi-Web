@@ -41,8 +41,10 @@
         while (i < lines.length && !/^\s*```/.test(lines[i])) { buf.push(lines[i]); i++; }
         i++; // skip closing fence
         var code = buf.join('\n');
-        out.push('<pre><button class="code-copy" data-code="' +
-          encodeURIComponent(code) + '">copy</button><code class="lang-' + lang + '">' + code + '</code></pre>');
+        out.push('<div class="code"><div class="code-bar"><span>' + (lang || 'code') + '</span>' +
+          '<button class="code-copy" data-code="' + encodeURIComponent(code) + '">' +
+          '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+          'Copy</button></div><pre><code class="lang-' + lang + '">' + code + '</code></pre></div>');
         continue;
       }
 

@@ -1,189 +1,187 @@
-# Saathi — web version
+# Saathi — web
 
-A browser build of the Saathi Android app. It is the **same UI** as the app
-(the HTML/CSS/JS that ran inside the app's WebView), with the native Android
-layer replaced by ordinary browser APIs, plus a responsive layout so it works
-on a phone, a tablet and a desktop.
+A bring-your-own-key AI chat client for the browser. You add your own provider
+API keys and Saathi talks to those endpoints directly — there is no server, no
+account and no relay. Conversations are stored only in your browser.
 
-Bring your own key: you add your own provider API keys, Saathi talks to those
-endpoints directly, and your conversations are stored only in this browser.
-There is no server, no account and no relay.
+This is the web build of the [Saathi Android app](https://github.com/pandasuryanarayan),
+redesigned around a **calm minimal** visual language and a new navigation model.
+
+---
+
+## The redesign
+
+The previous web build reused the phone app's layout: a slide-out drawer and
+full-screen panels stacking over the chat. This version replaces that with a
+desktop shell and a phone shell built from the same markup:
+
+- **Desktop** — a 64px icon rail (Chat · Chats · Models · Settings), a 296px
+  contextual panel that swaps content by section, and a content area. Settings
+  and Export are places you navigate to, not dialogs you dismiss.
+- **Phone** — the rail becomes a bottom tab bar, the panel folds into full-page
+  lists, and detail screens push with a back arrow.
+- **Tablet** — the panel folds away; the rail stays as the navigation.
+
+Visually: bone-white ground, 1px hairlines instead of cards, no shadows or
+gradients, and a single teal accent used only where it means something — the
+active row, the send button, the selected swatch. Inter carries the interface;
+Newsreader appears once, in the first-run greeting. Assistant replies are plain
+prose with a small sparkle marker rather than a bubble, so the thread reads as a
+page rather than a chat log.
+
+---
+
+## Features
+
+**Providers (bring your own key)**
+- OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, OpenRouter, Qwen/DashScope,
+  Ollama and a custom endpoint with a selectable protocol
+- Per-provider API key, base URL and model list
+- *Fetch models* pulls the live list from the endpoint
+- Providers are grouped by Connected / Needs a key, with a status dot
+
+**Chat**
+- Streaming responses over SSE, parsed incrementally
+- Markdown: headings, emphasis, lists, tables, quotes, links, and fenced code
+  with a language bar and a Copy button
+- Attachments: images go as vision input in each provider's own format; text and
+  code files are inlined. A hint warns when the chosen model isn't a vision model
+- Send, stop mid-stream, copy, edit, regenerate
+- The model that produced each reply is shown on the message
+
+**Tree-structured conversations**
+- Editing or regenerating adds a sibling branch instead of discarding the old one
+- Navigate alternatives with `‹ n / m ›` on any message
+- Every branch is preserved; the conversation row shows a version count
+
+**Appearance and language**
+- Theme (System / Light / Dark), eight accent colours, text size 13–21px
+- English plus 13 Indian languages, with the interface in that script
+
+**Export and data**
+- Export chats as a single JSON file, with a paged checkbox picker
+- Data & storage shows what is held locally, and clears it on request
 
 ---
 
 ## Run it
 
-The app is a static site — no build step, no dependencies.
+A static site — no build step, no dependencies.
 
 ```bash
-# from this folder
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-Or with Node:
-
-```bash
-npx serve .        # or:  npx http-server -p 8000
-```
-
-Then open **Settings → Providers → Add provider**, pick a provider, paste your
-API key, and (optionally) press **Fetch models**.
-
-> Open it over `http://localhost` or `https://`, not by double-clicking the
-> file. A `file://` page has an opaque origin, which breaks clipboard access and
-> some providers' CORS checks.
-
-To host it, just upload the whole folder to any static host (GitHub Pages,
-Netlify, Cloudflare Pages, S3, an nginx directory — anything that serves files).
-
-### Single-file build
-
-`saathi-web.html` is the same app with the CSS and JS inlined, for when you want
-one file to carry around or drop on a host. Same rules apply: serve it over
-http(s).
+Open it over `http://localhost` or `https://`, not by double-clicking the file:
+a `file://` page has an opaque origin, which breaks clipboard access and some
+providers' CORS checks. To host it, upload the folder to any static host
+(GitHub Pages, Netlify, Cloudflare Pages, S3, nginx).
 
 ---
 
-## What changed from the Android app
+## Providers and CORS
 
-The Android app is a thin native shell (one `Activity` + a `WebView`) around a
-web UI. Almost everything — providers, request building, SSE parsing, the
-conversation tree, Markdown, theming, all 14 languages — lived in the web layer
-and is **unchanged**. Only the small native surface was re-implemented:
-
-| Android (native) | Web |
-| --- | --- |
-| `Bridge.readStore` / `writeStore` / `deleteStore` (app-private JSON files) | `localStorage` (namespaced `saathi:`) |
-| `Bridge.systemLocale` (device locale) | `navigator.language` |
-| `Bridge.copyText` (ClipboardManager) | `navigator.clipboard`, with a legacy fallback |
-| `Bridge.shareText` (ACTION_SEND chooser) | Web Share API, else a file download |
-| `HttpEngine` (HttpURLConnection + line-by-line SSE) | `fetch()` with a streaming body reader |
-| `MainActivity.onBackPressed` | browser Back button + `Esc` |
-
-New in the web build:
-
-- **Responsive layout.** On phones nothing changes: the conversation list is an
-  overlay drawer and Settings slides in full-screen. At **≥ 960px** the list
-  becomes a permanent sidebar, the message column is centred and capped for
-  comfortable reading, and Settings / editor panels become centred dialogs over
-  a dimmed backdrop. A 720px breakpoint centres the column on small tablets.
-- **Export saves a real file.** *Export chats* hands the bridge a JSON document.
-  On Android that goes to the share sheet; in a browser it downloads as
-  `saathi-chats-YYYY-MM-DD.json` (`application/json`), which is what you want if
-  you are keeping or moving a backup. Sharing a single chat as text still uses
-  the Web Share API where available, and otherwise downloads a `.txt`.
-- **Browser chrome.** Back closes a panel instead of leaving the page; `Esc`
-  does the same; clicking the dimmed area outside a dialog dismisses it.
-- **Anthropic header.** Browsers are refused by `api.anthropic.com` unless the
-  request carries `anthropic-dangerous-direct-browser-access: true`. The bridge
-  adds it automatically for that host.
-- **Honest error surfacing.** If a chat request comes back `4xx`/`5xx`, the
-  provider's error message is shown and streaming stops — it will not hang.
-- **Favicon + install meta**, so it looks right in a tab and can be added to a
-  phone home screen.
-
-Everything added in the latest app update is present and behaves the same:
-**Export chats** (a checkbox picker, 10 at a time, that writes a JSON backup) and
-the **Load more** paging on the conversation list (10 chats at a time).
-
----
-
-## Export format
-
-*Export chats* writes one JSON file containing the chats you ticked, newest
-first. Each chat holds the active branch of its conversation tree, so every
-message you can currently see is included, in order:
-
-```json
-{
-  "app": "Saathi",
-  "schema": 1,
-  "exportedAt": "2026-10-26T10:30:00.000Z",
-  "chatCount": 2,
-  "chats": [
-    {
-      "id": "…", "title": "…", "createdAt": 0, "updatedAt": 0,
-      "providerId": "…", "model": "…", "systemPrompt": "…",
-      "messages": [
-        { "role": "user", "content": "…", "ts": 0 },
-        { "role": "assistant", "content": "…", "ts": 0, "model": "…" }
-      ]
-    }
-  ]
-}
-```
-
-Alternate branches you did not have selected are not included, and image
-attachments are exported as their name/type/size rather than as image data — the
-same as the Android app.
-
----
-
-## Providers and CORS — read this first
-
-Because the browser calls the provider directly, the provider has to allow it.
-Support varies and can change; the situation at the time of writing:
+The browser calls the provider directly, so the provider has to allow it.
+Support varies and can change; at the time of writing:
 
 - **Works from the browser:** OpenRouter, OpenAI, Groq, Google Gemini, DeepSeek,
-  Anthropic (the bridge adds the required header), and any OpenAI-compatible
-  endpoint that sends `Access-Control-Allow-Origin` (including many self-hosted
-  gateways).
-- **Ollama on your own machine** needs the origin allowed, e.g. start it with
-  `OLLAMA_ORIGINS=* ollama serve`. It also must be `http://localhost:11434`; if
-  you serve Saathi over `https`, the browser blocks the plain-`http` call as
-  mixed content — serve Saathi over `http://localhost` instead.
-- **Custom endpoints** work if they return CORS headers.
+  Anthropic, and any OpenAI-compatible endpoint that sends
+  `Access-Control-Allow-Origin` (including many self-hosted gateways).
+- **Anthropic** refuses browser calls unless the request carries
+  `anthropic-dangerous-direct-browser-access: true`. The bridge adds it
+  automatically for `api.anthropic.com`.
+- **Ollama on your own machine** needs the origin allowed
+  (`OLLAMA_ORIGINS=* ollama serve`) and an `http://localhost` origin — serving
+  Saathi over `https` makes the browser block the plain-`http` call as mixed
+  content.
 
-If a provider refuses, you will see
-*"Could not reach this endpoint from the browser…"*. That is a CORS or network
-refusal, not a bug in the key. Some providers send CORS headers on success but
-not on errors, which makes a bad key look like a network failure.
+If a provider refuses you will see *"Could not reach this endpoint from the
+browser…"*. That is a CORS or network refusal, not a bad key. Some providers send
+CORS headers on success but not on errors, which makes a bad key look like a
+network failure.
 
-**Your key is in your browser.** It is kept in `localStorage` on your device and
-sent only to the provider you configured — but anyone with access to the device
-or to a hosted copy of this app's origin can read it. Use keys with a spend
-limit, and don't deploy a shared public copy with your key in it.
+**Your key lives in your browser.** It is kept in `localStorage` and sent only to
+the endpoint you configured — but anyone with access to the device, or to a
+hosted copy of this origin, can read it. Use keys with a spend limit, and don't
+deploy a shared public copy with your key in it.
 
 ---
 
 ## Storage
 
 Everything is in this browser's `localStorage` under the `saathi:` prefix
-(`saathi:settings`, `saathi:conversations`). Clearing site data deletes your
-chats and keys — use *Export chats* first if you want a backup. Conversations are
-stored as the same branch-preserving node tree the app used, so editing or
-regenerating a message still keeps every alternative under the `‹ n/m ›`
-switcher.
+(`saathi:settings`, `saathi:conversations`). Clearing site data deletes your chats
+and keys — export first if you want a copy. Conversations are stored as the same
+branch-preserving node tree the Android app uses, so editing or regenerating
+never destroys an alternative.
 
 ---
 
-## Files
+## Project structure
 
 ```
-index.html          UI shell
-css/style.css       theming + layout, incl. the responsive rules at the end
-js/i18n-data.js     the 13 Indian-language string tables
-js/i18n.js          string store + lookup
-js/markdown.js      dependency-free Markdown renderer
-js/icons.js         inline SVG icon set
+index.html          shell: rail, panel, top bar, view, tabs
+css/style.css       tokens, components, responsive rules, dark theme
+js/app.js           state, routing, rendering, streaming, providers, export
 js/providers.js     provider catalogue, request builders, SSE parsers
-js/tree.js          conversation-tree logic
-js/web-bridge.js    the browser replacement for the native bridge  (new)
-js/app.js           app core: state, rendering, settings, export, streaming
+js/tree.js          conversation-tree logic (branching)
+js/markdown.js      dependency-free Markdown renderer
+js/web-bridge.js    browser replacement for the Android native bridge
+js/i18n.js          string store + English base strings
+js/i18n-data.js     the 13 Indian-language tables
+js/icons.js         inline SVG icon set
+fonts/              Inter, Newsreader and JetBrains Mono (woff2, self-hosted)
+tests/              five Node suites (see below)
 ```
 
-The rest of `js/` and the whole of `css/style.css` (above the responsive
-section) are the Android app's files, unmodified, so the two versions stay in
-step.
+**How it fits together.** `js/web-bridge.js` stands in for the Android layer the
+original app relied on, using browser APIs:
+
+| Android (native) | Web |
+| --- | --- |
+| `Bridge.readStore` / `writeStore` (app-private files) | `localStorage`, namespaced `saathi:` |
+| `Bridge.systemLocale` | `navigator.language` |
+| `Bridge.copyText` | `navigator.clipboard`, with a legacy fallback |
+| `Bridge.shareText` | Web Share API; an exported JSON document downloads as `.json` |
+| `HttpEngine` (HttpURLConnection + line-by-line SSE) | `fetch()` with a streaming body reader |
+| `MainActivity.onBackPressed` | browser Back button + `Esc` |
+
+Chat requests are built in `providers.js` and handed to the bridge, which streams
+the raw response back one line at a time. Provider-specific SSE framing is decoded
+in `providers.js`, so every provider detail stays in one file.
+
+Fonts are self-hosted woff2 files rather than a CDN, so the app works offline and
+makes no third-party requests. Indic scripts fall back to the system font stack.
 
 ---
 
 ## Tests
 
-The Android project's five Node suites (jsdom) pass unchanged against this
-build — 104 app checks plus 20 for paging and export — and the bridge has its
-own checks (streaming, line reassembly across chunk boundaries, error paths,
-cancel, the Anthropic header, storage, export-to-file).
+Five Node suites, using jsdom:
+
+```bash
+npm install jsdom          # once, outside the repo if you prefer
+node tests/test_logic.js   # request building, SSE parsing, Markdown, i18n (39)
+node tests/test_tree.js    # conversation branching (14)
+node tests/test_ui.js      # shell, routing, chat, streaming, branching, prefs (65)
+node tests/test_attach.js  # attach → read → send payload → render (18)
+node tests/test_export.js  # paging, select-all, JSON payload, data page (30)
+```
+
+166 checks in total.
+
+---
+
+## Notes
+
+- The build stamp is on **Settings → Data & storage**. Asset URLs carry the same
+  version (`?v=…`) so a cached copy is never served after an update — bump both
+  together.
+- Strings added in the redesign are English in `js/i18n.js`; the 13 Indian
+  language tables cover the original string set, and any key missing from a table
+  falls back to English. Translations for the new labels are welcome.
+- The Android app remains the reference for the data model; this build keeps the
+  same conversation tree and export schema.
 
 Made by Suryanarayan Panda.
