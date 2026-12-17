@@ -92,7 +92,7 @@
     search: ''
   };
 
-  var BUILD = 'build 2026.12.17';
+  var BUILD = 'build 2026.12.17.1638';
 
   var ACCENTS = ['#0E6B5B', '#1A73E8', '#7C4DFF', '#D81B60', '#E8710A', '#00897B', '#5D4037', '#455A64'];
   var LANGS = [
@@ -479,7 +479,9 @@
   }
 
   function convRow(c) {
-    var row = mk('button', 'conv' + (c.id === state.currentId ? ' on' : ''));
+    var on = c.id === state.currentId;
+    var wrap = mk('div', 'item-row' + (on ? ' on' : ''));
+    var row = mk('button', 'conv' + (on ? ' on' : ''));
     row.appendChild(mk('span', 'conv-title', c.title || t('nav.newChat')));
     var v = versionsOf(c);
     if (v > 1) row.appendChild(mk('span', 'conv-badge', v + ' ' + t('chat.versions')));
@@ -490,7 +492,22 @@
       if (isCompact()) state.section = 'chat';
       render();
     });
-    return row;
+    wrap.appendChild(row);
+    wrap.appendChild(itemMore(function () { convMenu(c); }));
+    return wrap;
+  }
+
+  /* A per-row menu button, so actions never require opening the item first. */
+  function itemMore(onClick) {
+    var b = mk('button', 'item-more');
+    svgInto(b, 'more', 16);
+    b.setAttribute('aria-label', t('nav.options'));
+    b.title = t('nav.options');
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      onClick();
+    });
+    return b;
   }
 
   function renderProvidersPanel(panel) {
@@ -536,12 +553,16 @@
   }
 
   function provRow(p, hasKey) {
-    var row = mk('button', 'prov' + (p.id === effectiveProviderId() ? ' on' : ''));
+    var on = p.id === effectiveProviderId();
+    var wrap = mk('div', 'item-row' + (on ? ' on' : ''));
+    var row = mk('button', 'prov' + (on ? ' on' : ''));
     row.appendChild(mk('span', 'dot' + (hasKey ? '' : ' off')));
     row.appendChild(mk('span', 'prov-name', p.name));
     row.appendChild(mk('span', 'prov-sub', String((p.models || []).length)));
     row.addEventListener('click', function () { openProvider(p.id); });
-    return row;
+    wrap.appendChild(row);
+    wrap.appendChild(itemMore(function () { providerMenu(p); }));
+    return wrap;
   }
 
   function renderSettingsPanel(panel) {

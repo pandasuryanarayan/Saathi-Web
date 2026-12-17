@@ -206,5 +206,28 @@ byText('.menu-item', 'Delete').click();
 byText('#modalScrim .btn-primary', 'Confirm').click();
 eq('conversation deleted', convs().length, 1);
 
+/* ---------------- actions reachable from the list itself ---------------- */
+console.log('--- per-row actions ---');
+eq('one conversation left', convs().length, 1);
+eq('every conversation row has its own options button',
+  $$('#panel .item-more').length, $$('#panel .conv').length);
+check('row options button is labelled', $('#panel .item-more').getAttribute('aria-label') === 'Options',
+  $('#panel .item-more').getAttribute('aria-label'));
+
+$('#panel .item-more').click();
+check('row menu opens without selecting the chat first', !!$('#modalScrim'));
+check('row menu offers delete', !!byText('.menu-item', 'Delete'));
+byText('.menu-item', 'Delete').click();
+check('confirm dialog shown', !!byText('#modalScrim .modal-text', 'Delete this chat?'));
+byText('#modalScrim .btn-primary', 'Confirm').click();
+eq('conversation deleted from the list', convs().length, 0);
+
+// the same affordance on provider rows
+$$('#rail .rail-btn')[2].click();
+eq('every provider row has its own options button',
+  $$('#panel .item-more').length, $$('#panel .prov').length);
+$('#panel .item-more').click();
+check('provider row menu opens', !!byText('.menu-item', 'Delete provider'));
+
 console.log('\n' + ok + ' passed, ' + fail + ' failed');
 process.exit(fail === 0 ? 0 : 1);
