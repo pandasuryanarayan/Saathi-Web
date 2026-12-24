@@ -4,44 +4,51 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" content="#0E6B5B" />
-<meta name="description" content="Saathi — a bring-your-own-key AI chat client. Add your own provider keys and chat directly; your conversations stay in your browser." />
+<meta name="theme-color" content="#006A5B" />
+<meta name="description" content="Saathi — a private, minimal, bring-your-own-key AI chat client. Add your own provider keys and chat directly from your browser; conversations stay on your device." />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Saathi" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230E6B5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230E6B5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
 <title>Saathi</title>
-<link rel="stylesheet" href="css/style.css?v=2026.12.17.1638" />
+<link rel="stylesheet" href="css/style.css?v=2026.12.24.08" />
 </head>
 <body>
 <div class="app" id="app">
 
-  <!-- Icon rail: the four destinations (becomes the bottom tab bar on phones) -->
+  <!-- Icon rail: primary navigation destinations -->
   <aside class="rail" id="rail" aria-label="Sections"></aside>
 
-  <!-- Contextual panel: conversations, providers or settings sections -->
-  <aside class="panel" id="panel" aria-label="List"></aside>
+  <!-- Contextual panel: conversations, providers, or settings sections -->
+  <aside class="panel" id="panel" aria-label="Sidebar"></aside>
 
   <main class="main" id="main">
     <header class="topbar" id="topbar"></header>
+    <div class="sys-banner hidden" id="sysBanner" role="alert" aria-live="polite"></div>
     <div class="view" id="view"></div>
     <nav class="tabs" id="tabs" aria-label="Sections"></nav>
   </main>
 
+  <div class="drag-overlay hidden" id="dragOverlay" aria-hidden="true">
+    <div class="drag-card" id="dragCard"></div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <input type="file" id="fileInput" class="hidden" multiple
-         accept="image/*,text/*,.txt,.md,.markdown,.json,.csv,.log,.js,.ts,.py,.java,.kt,.xml,.html,.css,.yml,.yaml,.sh,.sql,.ini,.toml,.c,.cpp,.h,.rb,.go,.rs,.php" />
+         accept="image/*,text/*,.txt,.md,.markdown,.json,.csv,.log,.js,.jsx,.ts,.tsx,.py,.java,.kt,.xml,.html,.css,.scss,.yml,.yaml,.sh,.sql,.ini,.toml,.c,.cpp,.h,.rb,.go,.rs,.php" />
+  <input type="file" id="importInput" class="hidden" accept=".json,application/json" />
 </div>
 
-<script src="js/i18n-data.js?v=2026.12.17.1638"></script>
-<script src="js/i18n.js?v=2026.12.17.1638"></script>
-<script src="js/markdown.js?v=2026.12.17.1638"></script>
-<script src="js/icons.js?v=2026.12.17.1638"></script>
-<script src="js/providers.js?v=2026.12.17.1638"></script>
-<script src="js/tree.js?v=2026.12.17.1638"></script>
-<script src="js/web-bridge.js?v=2026.12.17.1638"></script>
-<script src="js/app.js?v=2026.12.17.1638"></script>
+<script src="js/i18n-data.js?v=2026.12.24.08"></script>
+<script src="js/i18n.js?v=2026.12.24.08"></script>
+<script src="js/markdown.js?v=2026.12.24.08"></script>
+<script src="js/icons.js?v=2026.12.24.08"></script>
+<script src="js/providers.js?v=2026.12.24.08"></script>
+<script src="js/tree.js?v=2026.12.24.08"></script>
+<script src="js/web-bridge.js?v=2026.12.24.08"></script>
+<script src="js/app.js?v=2026.12.24.08"></script>
 </body>
 </html>

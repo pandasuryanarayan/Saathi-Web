@@ -77,13 +77,19 @@ check('provider detail opened', ($('.page-title') || {}).textContent === 'Connec
 eq('one provider saved', settings().providers.length, 1);
 check('provider defaults to OpenAI', settings().providers[0].type === 'openai', settings().providers[0].type);
 
-// fill the key
+eq('new provider has no predefined models', settings().providers[0].models.length, 0);
+
+// fill the key -> automatically fetches live models
+calls.length = 0;
 const keyInput = $$('.input').find((i) => i.type === 'password');
 check('api key field is masked', !!keyInput);
 keyInput.value = 'sk-test-123';
 keyInput.dispatchEvent(new window.Event('change'));
 eq('key persisted', settings().providers[0].apiKey, 'sk-test-123');
 check('provider shows as connected', !!byText('#panel .group-label', 'Connected'));
+eq('auto-fetch issued on api key entry', calls.length, 1);
+check('auto-fetch hits models endpoint', calls[0].method === 'GET' && calls[0].url.includes('/models'), calls[0] && calls[0].url);
+window.__saathiHttpResult(calls[0].id, 200, JSON.stringify({ data: [{ id: 'gpt-4.1' }, { id: 'gpt-4o' }, { id: 'gpt-4o-mini' }] }));
 
 // choose a model
 const modelRows = $$('.row.click');
