@@ -3476,7 +3476,9 @@
   /* ================= render ================= */
   function render() {
     var c = currentConv();
-    document.title = (state.section === 'chat' && c && c.title) ? c.title + ' · Saathi' : 'Saathi';
+    document.title = (state.section === 'chat' && c && c.title)
+      ? c.title + ' · Saathi'
+      : 'Saathi — private, bring-your-own-key AI chat client';
     renderRail();
     renderTabs();
     renderPanel();

@@ -1,0 +1,5 @@
+# Saathi — https://saathi.onslate.in/
+User-agent: *
+Allow: /
+
+Sitemap: https://saathi.onslate.in/sitemap.xml

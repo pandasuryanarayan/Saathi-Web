@@ -5,17 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" content="#006A5B" />
-<meta name="description" content="Saathi — a private, minimal, bring-your-own-key AI chat client. Add your own provider keys and chat directly from your browser; conversations stay on your device." />
+<meta name="description" content="Saathi is a private, bring-your-own-key AI chat client that runs entirely in your browser. Add your own OpenAI, Anthropic, Gemini, Groq, DeepSeek or Ollama key and chat — your keys and conversations never leave your device." />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://saathi.onslate.in/" />
+<!-- Google Search Console ownership: paste the content value from
+     Search Console -> Settings -> Ownership verification -> HTML tag here,
+     then click Verify. -->
+
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="Saathi" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23006A5B'/%3E%3Cpath fill='%23ffffff' d='M50,16 Q54,44 84,50 Q54,56 50,84 Q46,56 16,50 Q46,44 50,16 Z'/%3E%3C/svg%3E" />
-<title>Saathi</title>
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Saathi" />
+<meta property="og:title" content="Saathi — private, bring-your-own-key AI chat client" />
+<meta property="og:description" content="Saathi is a private, bring-your-own-key AI chat client that runs entirely in your browser. Add your own OpenAI, Anthropic, Gemini, Groq, DeepSeek or Ollama key and chat — your keys and conversations never leave your device." />
+<meta property="og:url" content="https://saathi.onslate.in/" />
+<meta property="og:image" content="https://saathi.onslate.in/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Saathi — a private AI chat client in your browser" />
+<meta property="og:locale" content="en_IN" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Saathi — private, bring-your-own-key AI chat client" />
+<meta name="twitter:description" content="Saathi is a private, bring-your-own-key AI chat client that runs entirely in your browser. Add your own OpenAI, Anthropic, Gemini, Groq, DeepSeek or Ollama key and chat — your keys and conversations never leave your device." />
+<meta name="twitter:image" content="https://saathi.onslate.in/og-image.png" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="alternate icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="fonts/Inter.woff2" as="font" type="font/woff2" crossorigin />
+
+<title>Saathi — private, bring-your-own-key AI chat client</title>
+
+<!-- Structured data: the app and the site -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://saathi.onslate.in/#website",
+      "url": "https://saathi.onslate.in/",
+      "name": "Saathi",
+      "description": "Saathi is a private, bring-your-own-key AI chat client that runs entirely in your browser. Add your own OpenAI, Anthropic, Gemini, Groq, DeepSeek or Ollama key and chat — your keys and conversations never leave your device.",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://saathi.onslate.in/#author" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://saathi.onslate.in/#app",
+      "name": "Saathi",
+      "url": "https://saathi.onslate.in/",
+      "description": "Saathi is a private, bring-your-own-key AI chat client that runs entirely in your browser. Add your own OpenAI, Anthropic, Gemini, Groq, DeepSeek or Ollama key and chat — your keys and conversations never leave your device.",
+      "applicationCategory": "ProductivityApplication",
+      "applicationSubCategory": "AI chat client",
+      "operatingSystem": "Any modern web browser",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "author": { "@id": "https://saathi.onslate.in/#author" },
+      "featureList": [
+        "Bring your own API key — OpenAI, Anthropic, Google Gemini, DeepSeek, Groq, OpenRouter, Qwen, Ollama",
+        "Streaming chat with Markdown and code blocks",
+        "Branching conversations with editable and regenerable replies",
+        "Image and text file attachments",
+        "Runs entirely in the browser — no server, no account",
+        "14 languages including 13 Indian languages",
+        "Export conversations as JSON"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://saathi.onslate.in/#author",
+      "name": "Suryanarayan Panda",
+      "url": "https://github.com/pandasuryanarayan"
+    }
+  ]
+}
+</script>
+
 <link rel="stylesheet" href="css/style.css?v=2026.12.24.09" />
 </head>
 <body>
+
+  <!-- Crawlable description for clients that do not run JavaScript.
+       With JavaScript on, the app below replaces this entirely. -->
+  <noscript>
+    <main style="max-width:44rem;margin:0 auto;padding:2rem 1rem;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.6;color:#14171a;background:#fcfcfa">
+      <h1>Saathi — private, bring-your-own-key AI chat</h1>
+      <p>Saathi is a free AI chat client that runs entirely in your browser. You bring your own API key, and Saathi talks straight to that provider — there is no account, no relay server and no tracking. Your conversations are stored only on your device.</p>
+      <h2>Bring your own key</h2>
+      <p>Connect OpenAI, Anthropic Claude, Google Gemini, DeepSeek, Groq, OpenRouter, Qwen, or a local Ollama server. Each provider gets its own key, base URL and model list, and Saathi can fetch the live model list from the endpoint.</p>
+      <h2>Private by design</h2>
+      <p>Keys and chats live in this browser's local storage. Nothing is uploaded anywhere else, and the app works offline once loaded.</p>
+      <h2>What you can do</h2>
+      <ul>
+        <li>Chat with streaming replies, Markdown and copyable code blocks</li>
+        <li>Edit or regenerate a reply without losing the earlier version — every branch is kept</li>
+        <li>Attach images and text files to a message</li>
+        <li>Switch between providers and models per conversation</li>
+        <li>Export your conversations as JSON</li>
+        <li>Use it in English or 13 Indian languages</li>
+      </ul>
+      <p><strong>Saathi needs JavaScript to run.</strong> Enable JavaScript in your browser and reload this page to open the app.</p>
+    </main>
+  </noscript>
+
 <div class="app" id="app">
 
   <!-- Icon rail: primary navigation destinations -->

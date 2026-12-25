@@ -88,6 +88,39 @@ no account, no relay. Conversations and keys stay strictly in your browser.
 
 ---
 
+## SEO and search
+
+The site is set up to be indexed and to show a proper preview when shared:
+
+| Piece | Where | What it does |
+| --- | --- | --- |
+| Title + meta description | `index.html` | The snippet Google shows |
+| Canonical URL | `index.html` | Points at `https://saathi.onslate.in/` |
+| Open Graph + Twitter card | `index.html` | Link previews (image: `og-image.png`, 1200x630) |
+| JSON-LD | `index.html` | `WebSite` + `SoftwareApplication` + author, via schema.org |
+| `robots.txt` | site root | Allows crawling and points at the sitemap |
+| `sitemap.xml` | site root | The single canonical URL |
+| `favicon.svg` / `apple-touch-icon.png` | site root | Crawlable icons (Google needs a real URL, not a data URI) |
+| `<noscript>` block | `index.html` | A readable description for clients that do not run JavaScript |
+
+The app renders in JavaScript, so the `<noscript>` block is what a crawler that
+does not execute JS sees; Google renders the app itself. The document title is
+also set by the app (`js/app.js`) so it stays descriptive when no chat is open.
+
+### Verify in Google Search Console
+
+1. Search Console -> **Add property** -> URL prefix -> `https://saathi.onslate.in/`
+   (the property is already created; it just needs verifying).
+2. Choose **HTML tag**, copy the `content` value, and paste it into the
+   `google-site-verification` meta tag in `index.html` (a placeholder comment
+   marks the spot).
+3. Deploy, then click **Verify**.
+4. **Sitemaps** -> submit `sitemap.xml`.
+5. Use **URL inspection** -> Request indexing for the home page.
+
+
+---
+
 ## Run it
 
 A static site — no build step, no dependencies.
