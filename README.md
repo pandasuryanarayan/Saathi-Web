@@ -109,14 +109,12 @@ also set by the app (`js/app.js`) so it stays descriptive when no chat is open.
 
 ### Verify in Google Search Console
 
-1. Search Console -> **Add property** -> URL prefix -> `https://saathi.onslate.in/`
-   (the property is already created; it just needs verifying).
-2. Choose **HTML tag**, copy the `content` value, and paste it into the
-   `google-site-verification` meta tag in `index.html` (a placeholder comment
-   marks the spot).
-3. Deploy, then click **Verify**.
-4. **Sitemaps** -> submit `sitemap.xml`.
-5. Use **URL inspection** -> Request indexing for the home page.
+1. The URL-prefix property `https://saathi.onslate.in/` is already added to the
+   account, and its verification meta tag is embedded in `index.html`.
+2. Deploy the site, then open the property in Search Console and click **Verify**
+   (the HTML-tag method is already satisfied by the page).
+3. **Sitemaps** -> submit `sitemap.xml`.
+4. Use **URL inspection** -> Request indexing for the home page.
 
 
 ---
