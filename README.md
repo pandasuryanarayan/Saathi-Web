@@ -8,20 +8,20 @@ no account, no relay. Conversations and keys stay strictly in your browser.
 
 ## Design & Architecture
 
-- **Material Design 3 (Material You)** — authentic tonal surface hierarchy
-  (`#F4F7F5` / `#EFF3F1` / `#FFFFFF` in light mode, `#111413` / `#181C1B` /
-  `#1E2322` in dark mode) with rounded workspace & sidebar sheets, dynamic
-  primary/secondary container roles derived from the selected accent seed,
-  chunky M3 switches, connected segmented buttons, outlined text fields,
-  pill buttons, tonal grouped cards, snackbars, and ink ripples.
-- **Desktop** — 80px M3 Navigation Rail with `56×32px` pill indicators and
-  labels, collapsible 288px tonal sidebar sheet (`⌘\` / `Ctrl+\`), and rounded
-  content sheet.
+- **Modern centered workspace** — a calm, layered UI with crisp hairline
+  borders, soft depth, refined controls, and a subtle ambient canvas. Dynamic
+  brand colors are derived live from the selected accent seed in both light and
+  dark themes.
+- **Big desktop (Instagram / Facebook style)** — the app uses the full vertical
+  height and 75% of the horizontal width, centered with ~12.5% open canvas on
+  each side, so the navigation rail and contextual sidebar stay close to the
+  content and within comfortable mouse reach.
+- **Desktop** — 76px icon rail with active accent indicators, collapsible 262px
+  contextual panel (`⌘\` / `Ctrl+\`), and a spacious fluid content area.
 - **Tablet** — sidebar folds away cleanly; rail remains primary navigation.
-- **Phone** — rail becomes a bottom M3 Navigation Bar with pill active
-  indicators and safe-area insets.
+- **Phone** — rail becomes a clean bottom navigation bar with safe-area insets.
 - **Self-hosted typography** — Inter, Newsreader, and JetBrains Mono (`.woff2`),
-  zero external CDN calls, plus consistent pill alignment across all 14 Indic
+  zero external CDN calls, plus consistent control alignment across all 14 Indic
   scripts.
 
 ---

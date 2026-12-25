@@ -193,7 +193,7 @@
     lastAutoFetch: {}
   };
 
-  var BUILD = 'build 2026.12.24.08';
+  var BUILD = 'build 2026.12.24.09';
   var ACCENTS = ['#006A5B', '#1A73E8', '#7C4DFF', '#D81B60', '#E8710A', '#00897B', '#5D4037', '#455A64'];
   var LANGS = [
     { code: 'en', name: 'English' },
@@ -3486,23 +3486,6 @@
 
   /* ================= global wiring ================= */
   function wire() {
-    /* M3 ink ripple feedback */
-    document.addEventListener('pointerdown', function (e) {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      var target = e.target.closest && e.target.closest('.btn, .rail-pill, .tab-pill, .rail-mark, .conv, .prov, .sect-row, .sugg-item, .lang, .preset-pill, .seg button, .te-pill, .chip, .menu-item, .cmd-item, .pop-item');
-      if (!target || target.disabled) return;
-      target.classList.add('ripple-host');
-      var rect = target.getBoundingClientRect();
-      var size = Math.max(rect.width, rect.height);
-      var r = document.createElement('span');
-      r.className = 'm3-ripple';
-      r.style.width = r.style.height = size + 'px';
-      r.style.left = (e.clientX - rect.left - size / 2) + 'px';
-      r.style.top = (e.clientY - rect.top - size / 2) + 'px';
-      target.appendChild(r);
-      setTimeout(function () { if (r.parentNode) r.remove(); }, 560);
-    });
-
     $('fileInput').addEventListener('change', function (e) {
       addFiles(e.target.files);
       e.target.value = '';
