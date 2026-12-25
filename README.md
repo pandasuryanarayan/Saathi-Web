@@ -119,6 +119,44 @@ also set by the app (`js/app.js`) so it stays descriptive when no chat is open.
 
 ---
 
+## Build freshness
+
+Slate serves the page with `cache-control: public, max-age=31536000`, so a
+browser can keep an old copy of `index.html` for a long time. The `?v=` query on
+the CSS and JS only helps once the HTML carrying them is fresh — which is why a
+phone can still show an old build after a deploy.
+
+`js/update.js` closes that gap:
+
+- `index.html` carries `<meta name="build" content="…">`, and `version.json` at
+  the site root holds the same id.
+- On load, and whenever the page becomes visible again, the script fetches
+  `version.json?t=<now>` with `cache: 'no-store'`.
+- If the ids differ it reloads once with `?v=<new build>`, which bypasses the
+  cached HTML and pulls the current build.
+- It never interrupts a streaming reply, and never reloads twice for the same
+  build in a session.
+
+**To ship a build**, bump the id in four places — they must match:
+
+```
+version.json                    "build": "2026.12.25.1426"
+index.html                      <meta name="build" content="2026.12.25.1426" />
+index.html                      every ?v=2026.12.25.1426 on the asset tags
+js/app.js                       var BUILD = 'build 2026.12.25.1426';
+```
+
+The id is also shown in the app under **Settings → Data & storage**, so you can
+confirm which build a device is running.
+
+A device that cached the page *before* this mechanism existed has to load a fresh
+copy once — a normal refresh, or opening the URL with `?v=<build>` — after which
+every deploy is picked up automatically.
+
+Separately, in Catalyst: **Slate → deployment → Configuration → General Settings →
+Cache → Disable** stops the CDN serving old HTML to new visitors. The in-app check
+covers browsers that already cached the page.
+
 ## Run it
 
 A static site — no build step, no dependencies.
